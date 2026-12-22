@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 interface HeroShaderCanvasProps {
@@ -8,15 +8,24 @@ interface HeroShaderCanvasProps {
 }
 
 export function HeroShaderCanvas({ imageSrc }: HeroShaderCanvasProps) {
+  const [canMount, setCanMount] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    const check = () => {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      setCanMount(!prefersReduced && finePointer && window.innerWidth >= 960);
+    };
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  useEffect(() => {
+    if (!canMount) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (prefersReduced || !finePointer || window.innerWidth < 960) return;
 
     let renderer: THREE.WebGLRenderer | null = null;
     let rafId = 0;
@@ -189,7 +198,8 @@ export function HeroShaderCanvas({ imageSrc }: HeroShaderCanvasProps) {
       loadedTexture?.dispose();
       renderer?.dispose();
     };
-  }, [imageSrc]);
+  }, [imageSrc, canMount]);
 
+  if (!canMount) return null;
   return <canvas ref={canvasRef} className="hero-webgl-canvas" aria-hidden="true" />;
 }

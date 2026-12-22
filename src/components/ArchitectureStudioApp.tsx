@@ -42,10 +42,9 @@ export function ArchitectureStudioApp() {
   const [hoveredProject, setHoveredProject] = useState<ProjectItem | null>(null);
 
   const previewRef = useRef<HTMLDivElement | null>(null);
-  const heroImgRef = useRef<HTMLImageElement | null>(null);
+  const heroDayRef = useRef<HTMLImageElement | null>(null);
+  const heroNightRef = useRef<HTMLImageElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const mouseTarget = useRef({ x: -999, y: -999 });
-  const mouseCurrent = useRef({ x: -999, y: -999 });
 
   const activeSlug = searchParams.get("project");
   const activeProject = useMemo(
@@ -95,8 +94,9 @@ export function ArchitectureStudioApp() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      if (heroImgRef.current) {
-        gsap.to(heroImgRef.current, {
+      const heroImgs = [heroDayRef.current, heroNightRef.current].filter(Boolean);
+      if (heroImgs.length > 0) {
+        gsap.to(heroImgs, {
           yPercent: 9,
           scale: 1.07,
           ease: "none",
@@ -131,43 +131,6 @@ export function ArchitectureStudioApp() {
     };
   }, []);
 
-  // Damped cursor-tracked image preview for List view (only while hovering)
-  useEffect(() => {
-    if (viewMode !== "list" || !hoveredProject) return;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!finePointer) return;
-
-    let rafId = 0;
-    const onMove = (e: MouseEvent) => {
-      mouseTarget.current.x = e.clientX;
-      mouseTarget.current.y = e.clientY;
-      if (prefersReduced && previewRef.current) {
-        previewRef.current.style.transform = `translate3d(${e.clientX + 24}px, ${e.clientY - 90}px, 0)`;
-      }
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-
-    if (!prefersReduced) {
-      const animate = () => {
-        mouseCurrent.current.x += (mouseTarget.current.x - mouseCurrent.current.x) * 0.14;
-        mouseCurrent.current.y += (mouseTarget.current.y - mouseCurrent.current.y) * 0.14;
-        if (previewRef.current) {
-          previewRef.current.style.transform = `translate3d(${mouseCurrent.current.x + 24}px, ${
-            mouseCurrent.current.y - 90
-          }px, 0)`;
-        }
-        rafId = window.requestAnimationFrame(animate);
-      };
-      rafId = window.requestAnimationFrame(animate);
-    }
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("mousemove", onMove);
-    };
-  }, [viewMode, hoveredProject]);
-
   const openProject = (slug: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("project", slug);
@@ -195,6 +158,8 @@ export function ArchitectureStudioApp() {
   };
 
   const heroSrc = assetPath(siteConfig.heroImage);
+  const heroNightSrc = assetPath(siteConfig.heroImageNight);
+  const activeHeroSrc = theme === "night" ? heroNightSrc : heroSrc;
 
   return (
     <div ref={rootRef} id="top">
@@ -221,17 +186,28 @@ export function ArchitectureStudioApp() {
 
           <div className="hero-media-frame">
             <img
-              ref={heroImgRef}
+              ref={heroDayRef}
               src={heroSrc}
               alt={siteConfig.heroImageAlt}
               width={siteConfig.heroImageWidth}
               height={siteConfig.heroImageHeight}
-              className="hero-media-img"
+              className="hero-media-img hero-media-day"
               loading="eager"
               decoding="sync"
               fetchPriority="high"
             />
-            <HeroShaderCanvas imageSrc={heroSrc} />
+            <img
+              ref={heroNightRef}
+              src={heroNightSrc}
+              alt={`${siteConfig.heroImageAlt} at evening twilight`}
+              width={siteConfig.heroImageWidth}
+              height={siteConfig.heroImageHeight}
+              className="hero-media-img hero-media-night"
+              loading="eager"
+              decoding="async"
+              aria-hidden="true"
+            />
+            <HeroShaderCanvas imageSrc={activeHeroSrc} />
           </div>
 
           <div className="spec-strip" aria-label="Studio quick specifications">

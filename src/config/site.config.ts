@@ -56,6 +56,7 @@ export interface SiteConfig {
   heroHeadline: string;
   heroSubline: string;
   heroImage: string;
+  heroImageNight: string;
   heroImageAlt: string;
   heroImageWidth: number;
   heroImageHeight: number;
@@ -119,6 +120,7 @@ export const siteConfig: SiteConfig = {
   heroSubline:
     "I design private residences, coastal retreats, and restrained interiors across Kerala and Dubai, working directly from first site walk to handover.",
   heroImage: "/images/hero-courtyard.webp",
+  heroImageNight: "/images/hero-courtyard-night.webp",
   heroImageAlt: "Limestone and board-formed concrete residence with reflecting pool and teak louvers",
   heroImageWidth: 1344,
   heroImageHeight: 756,

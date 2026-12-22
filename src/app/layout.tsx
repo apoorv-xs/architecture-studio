@@ -25,9 +25,32 @@ const spaceMono = Space_Mono({
   display: "swap"
 });
 
+const OG_IMAGE_URL = "https://apoorv-xs.github.io/architecture-studio/og-image.png";
+
 export const metadata: Metadata = {
   title: `${siteConfig.studioName} | ${siteConfig.tagline}`,
-  description: siteConfig.heroSubline
+  description: siteConfig.heroSubline,
+  openGraph: {
+    type: "website",
+    title: `${siteConfig.studioName} | ${siteConfig.tagline}`,
+    description: siteConfig.heroSubline,
+    url: "https://apoorv-xs.github.io/architecture-studio/",
+    siteName: siteConfig.studioName,
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.studioName} architectural residence hero`
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.studioName} | ${siteConfig.tagline}`,
+    description: siteConfig.heroSubline,
+    images: [OG_IMAGE_URL]
+  }
 };
 
 export default function RootLayout({
@@ -43,6 +66,10 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preload" as="image" href="/architecture-studio/images/project-villa-before.webp" />
+        <link rel="preload" as="image" href="/architecture-studio/images/project-villa-after.webp" />
+      </head>
       <body>
         <script
           dangerouslySetInnerHTML={{

@@ -70,12 +70,26 @@ export function BeforeAfterSlider({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
     >
-      <img src={afterSrc} alt={`${alt}, ${afterLabel}`} className="ba-img" />
+      <img
+        src={afterSrc}
+        alt={`${alt}, ${afterLabel}`}
+        className="ba-img"
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
+      />
       <div
         className="ba-before-wrap"
         style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
       >
-        <img src={beforeSrc} alt={`${alt}, ${beforeLabel}`} className="ba-img" />
+        <img
+          src={beforeSrc}
+          alt={`${alt}, ${beforeLabel}`}
+          className="ba-img"
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
+        />
       </div>
 
       <span className="ba-label ba-label-left">{beforeLabel}</span>
