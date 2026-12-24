@@ -437,6 +437,14 @@ export function ArchitectureStudioApp() {
             <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noopener noreferrer">
               WhatsApp
             </a>
+            <a
+              href="https://apoorv-xs.vercel.app/sprint"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ opacity: 0.72 }}
+            >
+              Built by Apoorv A S | 48h build
+            </a>
           </div>
         </div>
       </footer>
