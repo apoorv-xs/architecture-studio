@@ -1,7 +1,7 @@
 export type Typology = "Residential" | "Commercial" | "Hospitality" | "Interiors";
 export type CurrencyCode = "INR" | "AED" | "GBP";
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "/architecture-studio";
 export function assetPath(path: string): string {
   if (!path.startsWith("/")) return path;
   return `${BASE_PATH}${path}`;
